@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'about',
     description: 'Displays information about the bot and its owners',

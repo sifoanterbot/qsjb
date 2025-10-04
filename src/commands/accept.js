@@ -1,6 +1,6 @@
-import moment from 'moment-timezone';
+const moment = require('moment-timezone');
 
-export default {
+module.exports = {
   config: {
     name: "accept",
     aliases: ['acp'],

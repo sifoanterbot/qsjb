@@ -1,6 +1,6 @@
-import config from '../../config.js';
+const config = require('../../config.js');
 
-export default {
+module.exports = {
   config: {
     name: 'leave',
     version: '2.0.0'

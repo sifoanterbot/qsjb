@@ -1,6 +1,6 @@
-import axios from 'axios';
+const axios = require('axios');
 
-export default {
+module.exports = {
   config: {
     name: 'quiz',
     version: '1.0',

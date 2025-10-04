@@ -1,6 +1,6 @@
-import { exec } from 'child_process';
+const { exec } = require('child_process');
 
-export default {
+module.exports = {
 
   config: {
 

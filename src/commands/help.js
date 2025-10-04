@@ -1,6 +1,6 @@
- import { commands } from '../../index.js';
+ const { commands } = require('../../index.js');
 
-export default {
+module.exports = {
   config: {
     name: 'help',
     version: '2.5',

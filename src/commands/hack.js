@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'hack',
     description: 'Simulates a hacking scene',

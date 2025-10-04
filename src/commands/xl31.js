@@ -1,7 +1,7 @@
-import axios from 'axios';
-import fs from 'fs';
+const axios = require('axios');
+const fs = require('fs');
 
-export default {
+module.exports = {
  config: {
  name: "xl31",
  author: "ArYAN",

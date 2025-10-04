@@ -1,8 +1,8 @@
-import config from '../../config.js';
+const config = require('../../config.js');
 
-import db from '../../db.js';
+const db = require('../../db.js');
 
-export default {
+module.exports = {
 
   config: {
 

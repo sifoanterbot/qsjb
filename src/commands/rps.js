@@ -1,4 +1,4 @@
-export default {
+module.exports = {
 config: {
 name: 'rps',
 description: 'Play Rock, Paper, Scissors',

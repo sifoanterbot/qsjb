@@ -1,4 +1,4 @@
-export default {
+module.exports = {
 config: {
 name: 'guess',
 description: 'Guess My Number',

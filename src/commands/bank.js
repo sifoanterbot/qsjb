@@ -1,6 +1,6 @@
-import db from '../../db.js';
+const db = require('../../db.js');
 
-export default {
+module.exports = {
   config: {
     name: 'bank',
     version: '1.0',

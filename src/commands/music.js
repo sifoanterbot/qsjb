@@ -1,7 +1,7 @@
-import yts from 'yt-search';
-import axios from 'axios';
+const yts = require('yt-search');
+const axios = require('axios');
 
-export default {
+module.exports = {
   config: {
     name: "music",
     description: "Get music from YouTube",

@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'kick',
     description: 'Kick a user by replying or mentioning',

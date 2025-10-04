@@ -1,4 +1,4 @@
-export default {
+module.exports = {
 config: {
 name: 'tid',
 description: 'Sends the group ID',

@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'approve',
     description: 'View and approve message requests from groups and users',

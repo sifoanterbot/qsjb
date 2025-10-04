@@ -1,7 +1,7 @@
-import fs from 'fs';
-import config from '../../config.js';
+const fs = require('fs');
+const config = require('../../config.js');
 
-export default {
+module.exports = {
   config: {
     name: 'admin',
     aliases: [],
@@ -41,7 +41,7 @@ const userName = userInfo[uid].name || uid;
   }
 
   config.adminIds.push(uid);
-  fs.writeFileSync('config.js', `export default ${JSON.stringify(config, null, 2)}`);
+  fs.writeFileSync('config.js', `module.exports = ${JSON.stringify(config, null, 2)}`);
   return nexusMessage.reply(`${userName} added as admin`);
 }
 
@@ -56,7 +56,7 @@ const userName = userInfo[uid].name || uid;
     return nexusMessage.reply(`${userName} is not an admin`);
   }
   config.adminIds = config.adminIds.filter(id => id !== uid);
-  fs.writeFileSync('config.js', `export default ${JSON.stringify(config, null, 2)}`);
+  fs.writeFileSync('config.js', `module.exports = ${JSON.stringify(config, null, 2)}`);
   return nexusMessage.reply(`${userName} removed as admin`);
 }
 

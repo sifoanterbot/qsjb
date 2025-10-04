@@ -1,20 +1,12 @@
-import PastebinAPI from 'pastebin-js';
+const PastebinAPI = require('pastebin-js');
 
-import fs from 'fs';
+const fs = require('fs');
 
-import path from 'path';
+const path = require('path');
 
-import { parse } from 'acorn';
+const { parse } = require('acorn');
 
-import { fileURLToPath } from 'url';
-
-import { dirname } from 'path';
-
-const _filename = fileURLToPath(import.meta.url);
-
-const __dirname = dirname(_filename);
-
-export default {
+module.exports = {
 
   config: {
 

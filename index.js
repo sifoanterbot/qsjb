@@ -13,7 +13,6 @@ const sqlite = require('./sqlite.js');
 const eventsHandler = require('./handlers/eventsHandler.js');
 
 const restart = require('./src/commands/restart.js');
-const __dirname = __dirname || path.dirname(require.main.filename);
 const restartFilePath = path.join(__dirname, '.', 'restart.json');
 
 function generateRandomDelay(min = 500, max = 2000) {
@@ -192,7 +191,7 @@ res.end(data);
 });
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
   const text = `Nexus`;
   let i = 0;

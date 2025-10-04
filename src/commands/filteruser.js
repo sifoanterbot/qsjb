@@ -1,6 +1,4 @@
-import db from '../../db.js'
-
-export default {
+const db = require('../../db.js');module.exports = {
   config: {
     name: 'filteruser',
     description: 'Filter group members',

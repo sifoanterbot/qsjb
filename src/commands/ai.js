@@ -1,4 +1,4 @@
-import axios from 'axios';
+const axios = require('axios');
 
 const UPoLPrefix = [
   'nexus',
@@ -6,7 +6,7 @@ const UPoLPrefix = [
   'bot'
 ]; 
 
-  export default {
+  module.exports = {
   config: {
     name: 'ai',
     permission: 0,

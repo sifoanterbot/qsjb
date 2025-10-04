@@ -1,6 +1,6 @@
-import db from '../../db.js';
+const db = require('../../db.js');
 
-export default {
+module.exports = {
   config: {
     name: 'ban',
     description: 'Ban a user or thread',

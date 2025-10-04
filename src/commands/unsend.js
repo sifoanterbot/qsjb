@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'unsend',
     description: 'Unsends a bot message when replied to',

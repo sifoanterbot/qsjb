@@ -1,8 +1,8 @@
-import os from 'os';
-import si from 'systeminformation';
-import db from '../../db.js';
+const os = require('os');
+const si = require('systeminformation');
+const db = require('../../db.js');
 
-export default {
+module.exports = {
   config: {
     name: 'stats',
     description: 'Check bot response time',

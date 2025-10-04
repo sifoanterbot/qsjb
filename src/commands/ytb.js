@@ -1,8 +1,8 @@
-import axios from 'axios';
-import fs from 'fs';
-import path from 'path';
+const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
 
-export default {
+module.exports = {
   config: {
     name: 'ytb',
     description: 'Search and download YouTube video or audio by keyword',

@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'admincall',
     description: 'Contact admins with message',

@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'roast',
     description: 'Roasts a user',

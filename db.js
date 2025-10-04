@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 
-const __dirname = __dirname || path.dirname(require.main.filename);
 const dbPath = path.join(__dirname, '.', 'database', 'database.json');
 
 let dbData = JSON.parse(fs.readFileSync(dbPath, 'utf8'));

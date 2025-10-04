@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'welcome',
     version: '2.0.0'

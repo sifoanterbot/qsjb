@@ -1,10 +1,10 @@
-import chalk from 'chalk';
+const chalk = require('chalk');
 
-import config from '../config.js';
+const config = require('../config.js');
 
-import { commands, generateRandomDelay } from '../index.js';
+const { commands, generateRandomDelay } = require('../index.js');
 
-import db from '../db.js';
+const db = require('../db.js');
 
 class ReplyManager {
 
@@ -100,7 +100,7 @@ class ReplyManager {
 
 const replyManager = new ReplyManager();
 
-export default async function commandHandler(api, message) {
+module.exports = async function commandHandler(api, message) {
 
   const nexusMessage = {
 
@@ -567,7 +567,7 @@ if (command.config && command.config.cooldown) {
 
 }
 
-}
+};
 
 setInterval(() => {
 

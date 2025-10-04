@@ -1,26 +1,18 @@
-import fs from 'fs';
+const fs = require('fs');
 
-import path from 'path';
+const path = require('path');
 
-import axios from 'axios';
+const axios = require('axios');
 
-import { parse } from 'acorn';
+const { parse } = require('acorn');
 
-import { loadCommands } from '../../index.js';
+const { loadCommands } = require('../../index.js');
 
-import { fileURLToPath } from 'url';
-
-import { dirname } from 'path';
-
-import { mkdir, writeFile } from 'fs/promises';
-
-const _filename = fileURLToPath(import.meta.url);
-
-const __dirname = dirname(_filename);
+const { mkdir, writeFile } = require('fs/promises');
 
 const loadedcommands = {};
 
-export default {
+module.exports = {
 
  config: {
 

@@ -1,8 +1,8 @@
-import axios from 'axios';
-import FormData from 'form-data';
-import fetch from 'node-fetch';
+const axios = require('axios');
+const FormData = require('form-data');
+const fetch = require('node-fetch');
 
-export default {
+module.exports = {
     config: {
         name: "prompt",
         version: "1.6",

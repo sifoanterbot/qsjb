@@ -1,6 +1,6 @@
-import { get } from 'https';
+const { get } = require('https');
 
-export default {
+module.exports = {
   config: {
     name: "adduser",
     aliases: ['au'],

@@ -1,8 +1,8 @@
-import axios from 'axios';
-import fs from 'fs';
-import getFBInfo from "@xaviabot/fb-downloader";
+const axios = require('axios');
+const fs = require('fs');
+const getFBInfo = require('@xaviabot/fb-downloader');
 
-export default {
+module.exports = {
   config: {
     name: "adown",
     version: "1.0",

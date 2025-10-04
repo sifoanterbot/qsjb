@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'g',
     description: 'Replies with a hello message',

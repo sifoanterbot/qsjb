@@ -1,8 +1,8 @@
-import axios from 'axios';
+const axios = require('axios');
 
 const conversationHistory = {};
 
-export default {
+module.exports = {
   config: {
     name: "nexus",
     version: "1.0",

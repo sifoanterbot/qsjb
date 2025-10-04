@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   config: {
     name: 'weather',
     version: '1.0',

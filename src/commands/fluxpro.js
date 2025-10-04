@@ -1,12 +1,6 @@
-import fs from 'fs'
-import path from 'path';
-import axios from 'axios';
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-
-const _filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(_filename);
-export default {
+const fs = require('fs');const path = require('path');
+const axios = require('axios');
+module.exports = {
   config: {
     name: "fluxpro",
     aliases: ["fxpro"],

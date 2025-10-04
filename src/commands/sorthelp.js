@@ -1,8 +1,8 @@
-import { commands } from '../../index.js';
+const { commands } = require('../../index.js');
 
 const helpModes = new Map();
 global.helpModes = helpModes;
-export default {
+module.exports = {
   config: {
     name: 'sorthelp',
     version: '1.0',

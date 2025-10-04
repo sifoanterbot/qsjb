@@ -1,14 +1,10 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-import sqlite from '../../sqlite.js';
+const fs = require('fs');
+const path = require('path');
+const sqlite = require('../../sqlite.js');
 
-const _filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(_filename);
 const restartFilePath = path.join(__dirname, '..', '..', 'restart.json');
 
-export default {
+module.exports = {
   config: {
     name: 'restart',
     description: 'Restart the bot',

@@ -1,8 +1,8 @@
-import axios from 'axios';
+const axios = require('axios');
 
 const apiUrl = 'https://Mahi-apis.onrender.com/api/promot';
 
-export default {
+module.exports = {
   config: {
     name: "gemini",
     aliases: [],
