@@ -11,8 +11,8 @@ module.exports = {
     description: 'Virtual banking system',
     usage: '(prefix)bank [check/deposit/withdraw/transfer/loan/gamble/daily/help]'
   },
-  run: async ({ nexusMessage, args, prefix }) => {
-    const userID = nexusMessage.senderID;
+  run: async ({ message, nexusMessage, args, prefix }) => {
+    const userID = message.senderID;
     const command = args[0]?.toLowerCase();
     const amount = parseFloat(args[1]);
     const recipientID = args[2];

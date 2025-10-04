@@ -46,7 +46,7 @@ module.exports = {
 
             const searchResults = response.data.items.slice(0, 5);
 
-            let mesS = `Top 5 results for '${query}':\n`;
+            let mess = `Top 5 results for '${query}':\n`;
 
             searchResults.forEach((result, index) => {
 
