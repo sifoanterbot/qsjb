@@ -2,8 +2,6 @@ const chalk = require('chalk');
 
 const config = require('../config.js');
 
-const { commands, generateRandomDelay } = require('../index.js');
-
 const db = require('../db.js');
 
 class ReplyManager {
@@ -100,7 +98,7 @@ class ReplyManager {
 
 const replyManager = new ReplyManager();
 
-module.exports = async function commandHandler(api, message) {
+module.exports = async function commandHandler(api, message, db, commands, generateRandomDelay) {
 
   const nexusMessage = {
 

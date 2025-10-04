@@ -165,7 +165,7 @@ async function main(api) {
         }
         await new Promise((resolve) => setTimeout(resolve, generateRandomDelay()));
         const groupPrefix = await db.getGroupPrefix(message.threadID);
-        commandHandler(api, message, db);
+        commandHandler(api, message, db, commands, generateRandomDelay);
         await eventsHandler(api, message);
       });
  if (fs.existsSync(restartFilePath)) {
