@@ -1,5 +1,5 @@
-import sqlite3 from 'better-sqlite3';
-import cron from 'node-cron';
+const sqlite3 = require('better-sqlite3');
+const cron = require('node-cron');
 
 const db = new sqlite3('./database/nexus.db');
 
@@ -24,4 +24,4 @@ cron.schedule('0 */2 * * *', async () => {
   db.prepare('DELETE FROM restart_status').run();
 });
 
-export default { setRestartStatus, getRestartStatus };
+module.exports = { setRestartStatus, getRestartStatus };

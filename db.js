@@ -1,10 +1,7 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+const fs = require('fs');
+const path = require('path');
 
-const _filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(_filename);
+const __dirname = __dirname || path.dirname(require.main.filename);
 const dbPath = path.join(__dirname, '.', 'database', 'database.json');
 
 let dbData = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
@@ -154,7 +151,7 @@ function set(key, value) {
   writeDB(db);
 }
 
-export default {
+module.exports = {
   getUser,
   setUser,
   getGroup,

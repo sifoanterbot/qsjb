@@ -1,22 +1,19 @@
-import chalk from 'chalk';
-import fs from 'fs';
-import path from 'path';
-import gradient from 'gradient-string';
-import config from './config.js';
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-import axios from 'axios';
-import figlet from 'figlet';
-import http from 'http';
-import login from 'newgen-fca';
-import commandHandler from './handlers/commandHandler.js';
-import db from './db.js';
-import sqlite from './sqlite.js';
-import eventsHandler from './handlers/eventsHandler.js';
+const chalk = require('chalk');
+const fs = require('fs');
+const path = require('path');
+const gradient = require('gradient-string');
+const config = require('./config.js');
+const axios = require('axios');
+const figlet = require('figlet');
+const http = require('http');
+const login = require('newgen-fca');
+const commandHandler = require('./handlers/commandHandler.js');
+const db = require('./db.js');
+const sqlite = require('./sqlite.js');
+const eventsHandler = require('./handlers/eventsHandler.js');
 
-import restart from './src/commands/restart.js';
-const _filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(_filename);
+const restart = require('./src/commands/restart.js');
+const __dirname = __dirname || path.dirname(require.main.filename);
 const restartFilePath = path.join(__dirname, '.', 'restart.json');
 
 function generateRandomDelay(min = 500, max = 2000) {
@@ -68,9 +65,9 @@ async function loadCommands() {
   for (const file of files) {
     if (file.endsWith('.js')) {
       try {
-        const command = await import(path.join(commandPath, file));
-        console.log(chalk.green(`Loaded command: ${command.default.config.name}`));
-        commands.set(command.default.config.name, command.default);
+        const command = require(path.join(commandPath, file));
+        console.log(chalk.green(`Loaded command: ${command.config.name}`));
+        commands.set(command.config.name, command);
       } catch (err) {
         failedCommands.push(file);
         console.log(
@@ -87,8 +84,8 @@ async function loadEvents() {
   for (const file of files) {
     if (file.endsWith('.js')) {
       try {
-        const event = await import(path.join(eventPath, file));
-        events.set(event.default.config.name, event.default);
+        const event = require(path.join(eventPath, file));
+        events.set(event.config.name, event);
       } catch (err) {
         failedEvents.push(file);
         console.log(
@@ -142,9 +139,9 @@ async function main(api) {
     if (i < files.length) {
       if (files[i].endsWith('.js')) {
         try {
-          const command = await import(path.join(commandPath, files[i]));
-          console.log(chalk.green(`Loaded command: ${command.default.config.name}`));
-          commands.set(command.default.config.name, command.default);
+          const command = require(path.join(commandPath, files[i]));
+          console.log(chalk.green(`Loaded command: ${command.config.name}`));
+          commands.set(command.config.name, command);
         } catch (err) {
           failedCommands.push(files[i]);
           console.log(chalk.red(`Failed to load command: ${files[i]}`), chalk.yellow(err.message));
@@ -259,5 +256,4 @@ systemLog('Starting up Nexus...');
 // Call the logSeparator function
 logSeparator('Nexus Starting Up');
 
-export { commands, generateRandomDelay, loadCommands };
-
+module.exports = { commands, generateRandomDelay, loadCommands };
