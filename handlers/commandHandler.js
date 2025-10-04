@@ -179,7 +179,7 @@ const groupPrefix = db.getGroupPrefix(message.threadID) || config.prefix;
 
       await replyListener.callback(message);
 
-      delete replyManager.replyListeners[originalMessageID];
+      replyManager.replyListeners.delete(originalMessageID);
 
       return;
 
