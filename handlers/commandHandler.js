@@ -104,15 +104,22 @@ module.exports = async function commandHandler(api, message, db, commands, gener
 
     reply: async (response) => {
 
-      api.sendMessage(response, message.threadID, message.messageID);
+      api.sendMessage(response, message.threadID, message.messageID).catch(err => {
+        console.error(chalk.red('Error sending message:'), err);
+      });
 
     },
 
     replyWithCallback: async (response, callback) => {
 
-      const sentMessage = await api.sendMessage(response, message.threadID, message.messageID);
+      const sentMessage = await api.sendMessage(response, message.threadID, message.messageID).catch(err => {
+        console.error(chalk.red('Error sending message with callback:'), err);
+        return null;
+      });
 
-      replyManager.registerReplyListener(sentMessage.messageID, callback);
+      if (sentMessage) {
+        replyManager.registerReplyListener(sentMessage.messageID, callback);
+      }
 
     },
 
@@ -203,7 +210,7 @@ const groupPrefix = db.getGroupPrefix(message.threadID) || config.prefix;
 
         const reason = db.readDB().bannedUsers[message.senderID];
 
-        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID);
+        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID).catch(() => {});
 
         return;
 
@@ -213,7 +220,7 @@ const groupPrefix = db.getGroupPrefix(message.threadID) || config.prefix;
 
         const reason = db.readDB().bannedThreads[message.threadID];
 
-        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝖦𝗋𝗈𝗎𝗉 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID);
+        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝖦𝗋𝗈𝗎𝗉 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID).catch(() => {});
 
         return;
 
@@ -227,7 +234,7 @@ const groupPrefix = db.getGroupPrefix(message.threadID) || config.prefix;
 
 }
 
-      command.onChat({ api, message, args, config, nexusMessage, onReply: async (reply) => { await command.onReply?.({ api, message, reply, config, nexusMessage }); }, sendMessage: async (text) => { const sentMessage = await api.sendMessage(text, message.threadID); return sentMessage; }, });
+      command.onChat({ api, message, args, config, nexusMessage, onReply: async (reply) => { await command.onReply?.({ api, message, reply, config, nexusMessage }); }, sendMessage: async (text) => { const sentMessage = await api.sendMessage(text, message.threadID).catch(() => null); return sentMessage; }, });
 
     } else if (command.onChat && typeof command.onChat === 'function' && messageBody.toLowerCase() === command.config.name.toLowerCase()) {
 
@@ -235,7 +242,7 @@ const groupPrefix = db.getGroupPrefix(message.threadID) || config.prefix;
 
         const reason = db.readDB().bannedUsers[message.senderID];
 
-        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID);
+        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID).catch(() => {});
 
         return;
 
@@ -245,7 +252,7 @@ const groupPrefix = db.getGroupPrefix(message.threadID) || config.prefix;
 
         const reason = db.readDB().bannedThreads[message.threadID];
 
-        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID);
+        api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖮𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID).catch(() => {});
 
         return;
 
@@ -261,7 +268,7 @@ const groupPrefix = db.getGroupPrefix(message.threadID) || config.prefix;
       
       const args = [];
 
-      command.onChat({ api, message, args, config, nexusMessage, onReply: async (reply) => { await command.onReply?.({ api, message, reply, config, nexusMessage }); }, sendMessage: async (text) => { const sentMessage = await api.sendMessage(text, message.threadID); return sentMessage; }, });
+      command.onChat({ api, message, args, config, nexusMessage, onReply: async (reply) => { await command.onReply?.({ api, message, reply, config, nexusMessage }); }, sendMessage: async (text) => { const sentMessage = await api.sendMessage(text, message.threadID).catch(() => null); return sentMessage; }, });
 
     }
 
@@ -330,13 +337,13 @@ if (!messageBody.startsWith(groupPrefix)) {
     
 if (db.isBannedUser(message.senderID)) {
     const reason = db.readDB().bannedUsers[message.senderID];
-    api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID);
+    api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID).catch(() => {});
     return;
   }
 
   if (db.isBannedThread(message.threadID)) {
     const reason = db.readDB().bannedThreads[message.threadID];
-    api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID);
+    api.sendMessage(`⚠️\n𝖠𝖼𝖼𝖾𝗌𝗌 𝖽𝖾𝗇𝗂𝖾𝖽 𝗒𝗈𝗎 𝗁𝖺𝗏𝖾 𝖻𝖾𝖾𝗇 𝖻𝖺𝗇𝗇𝖾𝖽 𝖿𝗋𝗈𝗆 𝗎𝗌𝗂𝗇𝗀 𝖻𝗈𝗍 𝙍𝙚𝙖𝙨𝙤𝙣: ${reason}\n𝙲𝙾𝙽𝚃𝙰𝙲𝚃 𝙱𝙾𝚃 𝙰𝙳𝙼𝙸𝙽`, message.threadID, message.messageID).catch(() => {});
     return;
   }
     
@@ -435,9 +442,12 @@ if (command.config && command.config.cooldown) {
 
         const enhancedSendMessage = async (text, options = {}) => {
 
-  const sentMessage = await api.sendMessage(text, message.threadID);
+  const sentMessage = await api.sendMessage(text, message.threadID).catch(err => {
+    console.error(chalk.red('Error in enhancedSendMessage:'), err);
+    return null;
+  });
 
-  if (options.onReply) {
+  if (sentMessage && options.onReply) {
 
     replyManager.registerReplyListener(sentMessage.messageID, async (reply) => {
 
@@ -467,7 +477,7 @@ if (command.config && command.config.cooldown) {
 
   }
 
-  return { ...sentMessage, replyMessageID: sentMessage.messageID };
+  return sentMessage ? { ...sentMessage, replyMessageID: sentMessage.messageID } : null;
 
 };
           
@@ -481,7 +491,7 @@ if (command.config && command.config.cooldown) {
 
   }, sendMessage: async (text) => {
 
-    const sentMessage = await api.sendMessage(text, message.threadID);
+    const sentMessage = await api.sendMessage(text, message.threadID).catch(() => null);
 
     return sentMessage;
 
@@ -517,7 +527,7 @@ if (command.config && command.config.cooldown) {
 
       sendMessage: async (text) => {
 
-        const sentMessage = await api.sendMessage(text, message.threadID);
+        const sentMessage = await api.sendMessage(text, message.threadID).catch(() => null);
 
         return sentMessage;
 
@@ -535,7 +545,7 @@ if (command.config && command.config.cooldown) {
 
   }, sendMessage: async (text) => {
 
-    const sentMessage = await api.sendMessage(text, message.threadID);
+    const sentMessage = await api.sendMessage(text, message.threadID).catch(() => null);
 
     return sentMessage;
 
