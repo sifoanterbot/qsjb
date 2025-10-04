@@ -67,12 +67,14 @@ module.exports = {
     if (command === 'deposit') {
       if (!amount || amount <= 0) return nexusMessage.reply("❌ 𝐈𝐧𝐯𝐚𝐥𝐢𝐝 𝐚𝐦𝐨𝐮𝐧𝐭");
       const currentBalance = db.getUserCoins(userID);
-db.setUserCoins(userID, currentBalance + bonus + savingsInterest);
+      if (amount > currentBalance) return nexusMessage.reply("❌ 𝐈𝐧𝐬𝐮𝐟𝐟𝐢𝐜𝐢𝐞𝐧𝐭 𝐟𝐮𝐧𝐝𝐬");
+      db.setUserCoins(userID, currentBalance - amount);
+      db.setUser(userID, { ...userData, balance: userData.balance + amount });
       return nexusMessage.reply(
         `╭─⭓ 𝐃𝐄𝐏𝐎𝐒𝐈𝐓 ⭓─╮
 
 ├─⭓ 𝐀𝐦𝐨𝐮𝐧𝐭: $${amount.toFixed(2)}
-├─⭓ 𝐍𝐞𝐰 𝐛𝐚𝐥𝐚𝐧𝐜𝐞: $${(db.getUserCoins(userID) + amount).toFixed(2)}
+├─⭓ 𝐍𝐞𝐰 𝐛𝐚𝐥𝐚𝐧𝐜𝐞: $${(userData.balance + amount).toFixed(2)}
 ╰──────⭓`
 );
 }
